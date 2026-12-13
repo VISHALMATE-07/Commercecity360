@@ -1,0 +1,1 @@
+Copy firebase-config.example.js to firebase-config.js and fill in your Firebase Web App configuration. firebase-config.js is ignored by Git.

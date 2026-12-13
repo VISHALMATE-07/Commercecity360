@@ -1,0 +1,1 @@
+Educational project source code. You may modify and use this project for your educational exhibition. Third-party fonts are loaded from Google Fonts at runtime and remain subject to their respective licenses.

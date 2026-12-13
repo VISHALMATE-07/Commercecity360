@@ -1,1 +1,0 @@
-Deploy rules with Firebase CLI from this folder or paste firestore.rules into Firebase Console > Firestore Database > Rules. Custom admin claim must be assigned from a trusted Admin SDK environment only.

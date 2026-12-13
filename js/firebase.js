@@ -1,0 +1,2 @@
+/* Firebase is optional for public pages. Cloud features activate after config is filled in. */
+(function(){const c=window.FIREBASE_CONFIG||{};const ok=c.apiKey&&!c.apiKey.includes('PASTE_')&&c.projectId&&!c.projectId.includes('YOUR_');window.ccFirebase={ready:false,auth:null,db:null,timestamp:null};if(!ok||!window.firebase)return;try{if(!firebase.apps.length)firebase.initializeApp(c);window.ccFirebase={ready:true,auth:firebase.auth(),db:firebase.firestore(),timestamp:()=>firebase.firestore.FieldValue.serverTimestamp()};}catch(e){console.error('Firebase setup:',e);}})();

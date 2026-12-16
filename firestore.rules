@@ -1,64 +1,83 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function owner(uid) { return signedIn() && request.auth.uid == uid; }
-    function admin() { return signedIn() && request.auth.token.admin == true; }
-    function languageOK(v) { return v in ['en', 'hi', 'mr']; }
 
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // The admin claim can only be set from a trusted environment (see README).
+    function isAdmin() { return signedIn() && request.auth.token.get('admin', false) == true; }
+
+    function shortText(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+    function exactKeys(keys) {
+      return request.resource.data.keys().hasAll(keys) && request.resource.data.keys().hasOnly(keys);
+    }
+    function validLang(value) { return value in ['en', 'hi', 'mr']; }
+    function validTopic(id) {
+      return id in ['introduction', 'production', 'trade', 'banking', 'transportation',
+        'warehousing', 'insurance', 'communication', 'shopping-mall', 'service-sector',
+        'stock-market', 'digital-commerce', 'taxation', 'companies', 'commerce-network'];
+    }
+
+    // ----- user profile -----
     match /users/{uid} {
-      allow get: if owner(uid) || admin();
-      allow list: if admin();
-      allow create: if owner(uid)
-        && request.resource.data.keys().hasOnly(['displayName','email','createdAt','preferredLanguage'])
-        && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() > 0
-        && request.resource.data.displayName.size() <= 80
+      allow get: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && exactKeys(['displayName', 'email', 'createdAt', 'preferredLanguage'])
+        && shortText(request.resource.data.displayName, 1, 60)
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.createdAt == request.time
-        && languageOK(request.resource.data.preferredLanguage);
-      allow update: if owner(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','email','preferredLanguage','updatedAt'])
-        && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() > 0
-        && request.resource.data.displayName.size() <= 80
-        && request.resource.data.email == request.auth.token.email
-        && languageOK(request.resource.data.preferredLanguage)
-        && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt == request.time);
-      allow delete: if false;
+        && validLang(request.resource.data.preferredLanguage);
+      // Only the name and language may change later.
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'preferredLanguage'])
+        && shortText(request.resource.data.displayName, 1, 60)
+        && validLang(request.resource.data.preferredLanguage);
+
+      // ----- quiz results: the owner can add and read, never edit -----
       match /quizResults/{resultId} {
-        allow get, list: if owner(uid) || admin();
-        allow create: if owner(uid)
-          && request.resource.data.keys().hasOnly(['score','totalQuestions','percentage','topic','completedAt'])
-          && request.resource.data.score is int
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && exactKeys(['score', 'totalQuestions', 'percentage', 'completedAt'])
           && request.resource.data.totalQuestions is int
-          && request.resource.data.totalQuestions >= 1 && request.resource.data.totalQuestions <= 100
-          && request.resource.data.score >= 0 && request.resource.data.score <= request.resource.data.totalQuestions
-          && request.resource.data.percentage is number
-          && request.resource.data.percentage >= 0 && request.resource.data.percentage <= 100
-          && request.resource.data.topic is string && request.resource.data.topic.size() <= 80
+          && request.resource.data.totalQuestions >= 1
+          && request.resource.data.totalQuestions <= 100
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0
+          && request.resource.data.score <= request.resource.data.totalQuestions
+          && request.resource.data.percentage is int
+          && request.resource.data.percentage >= 0
+          && request.resource.data.percentage <= 100
           && request.resource.data.completedAt == request.time;
-        allow update, delete: if false;
       }
+
+      // ----- learning progress -----
       match /progress/{topicId} {
-        allow get, list: if owner(uid) || admin();
-        allow create, update: if owner(uid)
-          && request.resource.data.keys().hasOnly(['completed','lastVisited','updatedAt'])
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && validTopic(topicId)
+          && exactKeys(['topicId', 'completed', 'lastVisited', 'updatedAt'])
+          && request.resource.data.topicId == topicId
           && request.resource.data.completed is bool
           && request.resource.data.lastVisited == request.time
           && request.resource.data.updatedAt == request.time;
-        allow delete: if owner(uid);
       }
     }
+
+    // ----- visitor feedback: anyone can send, only admins can read or delete -----
     match /feedback/{feedbackId} {
-      allow create: if request.resource.data.keys().hasOnly(['name','message','rating','language','createdAt'])
-        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 80))
-        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 1000
-        && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
-        && languageOK(request.resource.data.language) && request.resource.data.createdAt == request.time;
-      allow get, list, delete: if admin();
-      allow update: if false;
+      allow create: if exactKeys(['name', 'message', 'suggestions', 'rating', 'createdAt'])
+        && shortText(request.resource.data.name, 0, 60)
+        && shortText(request.resource.data.message, 5, 1000)
+        && shortText(request.resource.data.suggestions, 0, 1000)
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
     }
-    match /{document=**} { allow read, write: if false; }
+
+    // Everything not listed above is denied automatically.
   }
 }

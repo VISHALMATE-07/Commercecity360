@@ -1,1 +1,50 @@
-(function(){let status=document.getElementById('adminStatus'),list=document.getElementById('feedbackList'),f=window.ccFirebase;if(!f.ready){status.textContent='Firebase is not configured. Follow README.md first.';return}f.auth.onAuthStateChanged(async u=>{if(!u){status.innerHTML='Please <a href="login.html">login</a> with an administrator account.';return}try{let token=await u.getIdTokenResult(true);if(token.claims.admin!==true){status.textContent='Access denied. This account does not have the trusted admin claim.';return}status.textContent='Administrator access verified.';let snap=await f.db.collection('feedback').orderBy('createdAt','desc').limit(50).get();if(snap.empty){list.textContent='No feedback yet.';return}list.innerHTML='<h2>Recent visitor feedback</h2>'+snap.docs.map(doc=>{let d=doc.data();return `<article class="activity-card"><strong>${safe(d.name||'Visitor')} · ${d.rating}/5</strong><p>${safe(d.message||'')}</p></article>`}).join('')}catch(e){status.textContent='Could not load admin data. Check Firestore rules and admin claim.'}});function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}})();
+/* Admin dashboard. The check below only decides what to SHOW.
+   Real protection is in firestore.rules, which refuses non-admins on the server. */
+(function () {
+  "use strict";
+  var CC = window.CC;
+  var run = 0;
+
+  function admin() {
+    var box = CC.$("#adminBox"), mine = ++run, t = CC.t, esc = CC.esc;
+    function deny() { box.innerHTML = '<p class="notice">' + t("adminOnly") + '</p><a class="btn" href="login.html?next=admin.html">' + t("login") + "</a>"; }
+    if (!FB.configured) { box.innerHTML = '<p class="notice">' + t("notConfigured") + "</p>"; return; }
+    if (!FB.known) { box.textContent = t("wait"); return; }
+    if (FB.failed) { box.textContent = t("offline"); return; }
+    if (!FB.user) return deny();
+    box.textContent = t("wait");
+    FB.user.getIdTokenResult(true).then(function (token) {
+      if (mine !== run) return;
+      if (token.claims.admin !== true) return deny();
+      return FB.db.collection("feedback").orderBy("createdAt", "desc").limit(500).get().then(function (snap) {
+        if (mine !== run) return;
+        var rows = [];
+        snap.forEach(function (d) { var x = d.data(); x.id = d.id; rows.push(x); });
+        var sum = rows.reduce(function (s, r) { return s + r.rating; }, 0);
+        var week = rows.filter(function (r) { return r.createdAt && Date.now() - r.createdAt.toDate().getTime() < 7 * 864e5; }).length;
+        var cards = [[rows.length, "total"], [rows.length ? (sum / rows.length).toFixed(1) + " ★" : "—", "average"], [week, "week"], [rows.filter(function (r) { return r.suggestions; }).length, "withSug"]];
+        box.innerHTML = '<div class="stats">' + cards.map(function (c) { return '<div class="stat"><strong>' + c[0] + "</strong><span>" + t(c[1]) + "</span></div>"; }).join("") + "</div>" +
+          '<section class="panel"><h2>' + t("rating") + "</h2>" + [5, 4, 3, 2, 1].map(function (n) {
+            var count = rows.filter(function (r) { return r.rating === n; }).length;
+            return '<p class="ratebar"><span>' + n + ' ★</span><progress max="' + (rows.length || 1) + '" value="' + count + '"></progress><span>' + count + "</span></p>";
+          }).join("") + "</section>" +
+          '<section class="panel"><div class="scroll"><table><thead><tr><th>' + t("date") + "</th><th>" + t("name") + "</th><th>" + t("rating") + "</th><th>" + t("message") + "</th><th>" + t("suggestions") + "</th><th></th></tr></thead><tbody>" +
+          (rows.length ? rows.map(function (r) {
+            return "<tr><td>" + CC.date(r.createdAt) + "</td><td>" + esc(r.name || "—") + "</td><td>" + esc(r.rating) + ' ★</td><td class="wrapcell">' + esc(r.message) + '</td><td class="wrapcell">' + esc(r.suggestions || "—") + '</td><td><button type="button" class="btn small ghost" data-id="' + esc(r.id) + '">' + t("remove") + "</button></td></tr>";
+          }).join("") : '<tr><td colspan="6">' + t("none") + "</td></tr>") +
+          '</tbody></table></div></section><p class="hint">' + t("adminNote") + "</p>";
+        CC.$$("[data-id]", box).forEach(function (b) {
+          b.onclick = function () {
+            if (!confirm(t("confirmDel"))) return;
+            FB.db.collection("feedback").doc(b.dataset.id).delete().then(admin).catch(function () { alert(t("errGeneric")); });
+          };
+        });
+      });
+    }).catch(function (err) {
+      console.warn(err.message);
+      if (mine === run) box.textContent = t("errGeneric");
+    });
+  }
+  CC.register("admin", admin);
+  document.addEventListener("cc:user", admin);
+})();

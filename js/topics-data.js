@@ -1,543 +1,197 @@
-/* Edit topic explanations here. Each topic has English, Hindi and Marathi text. */
-window.CC_TOPICS={
-  "introduction": {
-    "emoji": "🏙️",
-    "title": {
-      "en": "Introduction to Commerce City",
-      "hi": "वाणिज्य नगरी का परिचय",
-      "mr": "वाणिज्य नगरीची ओळख"
-    },
-    "category": "business",
-    "intro": {
-      "en": "Commerce connects producers and consumers through trade and supporting activities. It helps goods and services reach people.",
-      "hi": "वाणिज्य व्यापार और सहायक गतिविधियों के माध्यम से उत्पादकों और उपभोक्ताओं को जोड़ता है।",
-      "mr": "वाणिज्य व्यापार आणि सहाय्यक क्रियांद्वारे उत्पादक व ग्राहकांना जोडते."
-    },
-    "points": {
-      "en": [
-        "Commerce includes trade and auxiliaries to trade.",
-        "Industry produces or processes goods; commerce helps distribute them.",
-        "Its purpose is to connect production with consumption."
-      ],
-      "hi": [
-        "वाणिज्य में व्यापार और व्यापार की सहायक गतिविधियाँ शामिल हैं।",
-        "उद्योग वस्तुएँ बनाता है; वाणिज्य उन्हें वितरित करता है।",
-        "यह उत्पादन और उपभोग को जोड़ता है।"
-      ],
-      "mr": [
-        "वाणिज्यात व्यापार आणि सहाय्यक क्रिया येतात.",
-        "उद्योग वस्तू तयार करतो; वाणिज्य त्यांचे वितरण करते.",
-        "हे उत्पादन आणि उपभोग जोडते."
-      ]
-    },
-    "example": {
-      "en": "A biscuit packet involves farms, factories, transport, shops and customers.",
-      "hi": "A biscuit packet involves farms, factories, transport, shops and customers.",
-      "mr": "A biscuit packet involves farms, factories, transport, shops and customers."
-    }
-  },
-  "production": {
-    "emoji": "🏭",
-    "title": {
-      "en": "Production Factory",
-      "hi": "उत्पादन कारखाना",
-      "mr": "उत्पादन कारखाना"
-    },
-    "category": "business",
-    "intro": {
-      "en": "Production changes raw materials into finished goods through processing, manufacturing, quality checks and packaging.",
-      "hi": "उत्पादन में प्रसंस्करण, निर्माण, गुणवत्ता जाँच और पैकिंग द्वारा कच्चे माल को तैयार वस्तुओं में बदला जाता है।",
-      "mr": "उत्पादनात प्रक्रिया, निर्मिती, गुणवत्ता तपासणी आणि पॅकिंगद्वारे कच्च्या मालाचे तयार वस्तूंमध्ये रूपांतर होते."
-    },
-    "points": {
-      "en": [
-        "Stages: purchase raw materials → processing → manufacturing → quality check → packaging.",
-        "Examples: cotton to cloth, sugarcane to sugar, wheat to flour.",
-        "Manufacturing creates a new product from inputs."
-      ],
-      "hi": [
-        "चरण: कच्चा माल खरीदना → प्रसंस्करण → निर्माण → गुणवत्ता जाँच → पैकिंग।",
-        "उदाहरण: कपास से कपड़ा, गन्ने से चीनी, गेहूँ से आटा।",
-        "विनिर्माण में सामग्री से नया उत्पाद बनता है।"
-      ],
-      "mr": [
-        "टप्पे: कच्चा माल खरेदी → प्रक्रिया → उत्पादन → गुणवत्ता तपासणी → पॅकिंग.",
-        "उदाहरणे: कापूस ते कापड, ऊस ते साखर, गहू ते पीठ.",
-        "उत्पादन प्रक्रियेत नवीन वस्तू तयार होते."
-      ]
-    },
-    "example": {
-      "en": "A biscuit factory buys ingredients, bakes biscuits, checks quality and packs them.",
-      "hi": "A biscuit factory buys ingredients, bakes biscuits, checks quality and packs them.",
-      "mr": "A biscuit factory buys ingredients, bakes biscuits, checks quality and packs them."
-    }
-  },
-  "trade": {
-    "emoji": "🤝",
-    "title": {
-      "en": "Trade",
-      "hi": "व्यापार",
-      "mr": "व्यापार"
-    },
-    "category": "business",
-    "intro": {
-      "en": "Trade means buying and selling goods and services. It connects sellers and buyers within and between countries.",
-      "hi": "व्यापार वस्तुओं और सेवाओं की खरीद-बिक्री है। यह देश के भीतर और देशों के बीच विक्रेताओं तथा खरीदारों को जोड़ता है।",
-      "mr": "व्यापार म्हणजे वस्तू व सेवांची खरेदी-विक्री. तो देशांतर्गत आणि देशांदरम्यान विक्रेते व ग्राहकांना जोडतो."
-    },
-    "points": {
-      "en": [
-        "Internal trade: wholesale and retail within one country.",
-        "External trade: import, export and entrepot (importing to re-export).",
-        "Wholesalers sell in larger quantities; retailers sell to final consumers."
-      ],
-      "hi": [
-        "आंतरिक व्यापार: एक देश में थोक और खुदरा व्यापार।",
-        "विदेशी व्यापार: आयात, निर्यात और पुनर्निर्यात।",
-        "थोक व्यापारी बड़ी मात्रा में, खुदरा व्यापारी ग्राहकों को बेचते हैं।"
-      ],
-      "mr": [
-        "अंतर्गत व्यापार: एका देशातील घाऊक आणि किरकोळ व्यापार.",
-        "आंतरराष्ट्रीय व्यापार: आयात, निर्यात आणि पुनर्निर्यात.",
-        "घाऊक विक्रेते मोठ्या प्रमाणात, किरकोळ विक्रेते ग्राहकांना विकतात."
-      ]
-    },
-    "example": {
-      "en": "A shop buys cartons from a wholesaler and sells packets to customers.",
-      "hi": "A shop buys cartons from a wholesaler and sells packets to customers.",
-      "mr": "A shop buys cartons from a wholesaler and sells packets to customers."
-    }
-  },
-  "banking": {
-    "emoji": "🏦",
-    "title": {
-      "en": "Banking",
-      "hi": "बैंकिंग",
-      "mr": "बँकिंग"
-    },
-    "category": "support",
-    "intro": {
-      "en": "Banks accept deposits, provide loans and help people and businesses make payments and transfer money.",
-      "hi": "बैंक जमा स्वीकारते हैं, ऋण देते हैं और लोगों तथा व्यवसायों को भुगतान व धन हस्तांतरण में मदद करते हैं।",
-      "mr": "बँका ठेवी स्वीकारतात, कर्ज देतात आणि लोकांना व व्यवसायांना पेमेंट व पैसे हस्तांतरणात मदत करतात."
-    },
-    "points": {
-      "en": [
-        "Types: central bank (RBI), commercial banks, cooperative banks and development institutions.",
-        "Services: deposits, loans, transfers, ATM, cards and mobile/internet banking.",
-        "RBI is India’s central bank and regulates the banking system."
-      ],
-      "hi": [
-        "प्रकार: केंद्रीय बैंक (RBI), वाणिज्यिक बैंक, सहकारी बैंक और विकास संस्थाएँ।",
-        "सेवाएँ: जमा, ऋण, हस्तांतरण, ATM, कार्ड और मोबाइल/इंटरनेट बैंकिंग।",
-        "RBI भारत का केंद्रीय बैंक है।"
-      ],
-      "mr": [
-        "प्रकार: मध्यवर्ती बँक (RBI), व्यापारी बँका, सहकारी बँका आणि विकास संस्था.",
-        "सेवा: ठेवी, कर्ज, हस्तांतरण, ATM, कार्ड आणि मोबाइल/इंटरनेट बँकिंग.",
-        "RBI ही भारताची मध्यवर्ती बँक आहे."
-      ]
-    },
-    "example": {
-      "en": "Banks help businesses receive customer payments and arrange loans.",
-      "hi": "Banks help businesses receive customer payments and arrange loans.",
-      "mr": "Banks help businesses receive customer payments and arrange loans."
-    }
-  },
-  "transportation": {
-    "emoji": "🚚",
-    "title": {
-      "en": "Transportation",
-      "hi": "परिवहन",
-      "mr": "वाहतूक"
-    },
-    "category": "support",
-    "intro": {
-      "en": "Transportation moves people and goods between factories, warehouses, markets and consumers.",
-      "hi": "परिवहन लोगों और वस्तुओं को कारखानों, गोदामों, बाजारों और ग्राहकों के बीच पहुँचाता है।",
-      "mr": "वाहतूक लोक व वस्तूंना कारखाने, गोदामे, बाजारपेठा आणि ग्राहकांपर्यंत पोहोचवते."
-    },
-    "points": {
-      "en": [
-        "Road: flexible door-to-door and local delivery.",
-        "Rail: large loads over long land distances. Air: fast and useful for urgent goods.",
-        "Water: economical for heavy international cargo, usually slower."
-      ],
-      "hi": [
-        "सड़क: लचीला और स्थानीय वितरण।",
-        "रेल: बड़ी मात्रा में लंबी दूरी। हवाई: जरूरी सामान के लिए तेज।",
-        "जल: भारी अंतरराष्ट्रीय माल के लिए किफायती, पर धीमा।"
-      ],
-      "mr": [
-        "रस्ता: लवचिक आणि स्थानिक वितरण.",
-        "रेल्वे: मोठा माल लांब अंतरावर. हवाई: तातडीच्या मालासाठी जलद.",
-        "जलवाहतूक: जड आंतरराष्ट्रीय मालासाठी स्वस्त, पण धीमी."
-      ]
-    },
-    "example": {
-      "en": "Choose a mode according to distance, speed, cost and type of goods.",
-      "hi": "Choose a mode according to distance, speed, cost and type of goods.",
-      "mr": "Choose a mode according to distance, speed, cost and type of goods."
-    }
-  },
-  "warehousing": {
-    "emoji": "📦",
-    "title": {
-      "en": "Warehousing",
-      "hi": "भंडारण",
-      "mr": "गोदाम व्यवस्था"
-    },
-    "category": "support",
-    "intro": {
-      "en": "Warehousing is the safe storage of goods until they are needed. It helps balance the time between production and sale.",
-      "hi": "भंडारण आवश्यकता होने तक वस्तुओं को सुरक्षित रखने की व्यवस्था है। यह उत्पादन और बिक्री के बीच समय का अंतर संभालता है।",
-      "mr": "गोदाम व्यवस्था म्हणजे गरज असेपर्यंत वस्तू सुरक्षित साठवणे. ती उत्पादन व विक्रीतील वेळेचा फरक सांभाळते."
-    },
-    "points": {
-      "en": [
-        "Types: private, public, government, bonded and cooperative warehouses.",
-        "Functions: storage, protection, stock availability and distribution support.",
-        "It can reduce damage and help maintain a steady supply."
-      ],
-      "hi": [
-        "प्रकार: निजी, सार्वजनिक, सरकारी, बंधित और सहकारी गोदाम।",
-        "कार्य: भंडारण, सुरक्षा, स्टॉक उपलब्धता और वितरण में सहायता।",
-        "यह नुकसान घटाता और नियमित आपूर्ति में मदद करता है।"
-      ],
-      "mr": [
-        "प्रकार: खाजगी, सार्वजनिक, सरकारी, बंधपत्रित आणि सहकारी गोदामे.",
-        "कार्ये: साठवण, संरक्षण, साठा उपलब्धता आणि वितरण.",
-        "यामुळे नुकसान कमी होते व पुरवठा नियमित राहतो."
-      ]
-    },
-    "example": {
-      "en": "A warehouse stores biscuit cartons before shops need them.",
-      "hi": "A warehouse stores biscuit cartons before shops need them.",
-      "mr": "A warehouse stores biscuit cartons before shops need them."
-    }
-  },
-  "insurance": {
-    "emoji": "🛡️",
-    "title": {
-      "en": "Insurance",
-      "hi": "बीमा",
-      "mr": "विमा"
-    },
-    "category": "support",
-    "intro": {
-      "en": "Insurance provides financial protection against specified risks in return for a premium. It helps manage unexpected losses.",
-      "hi": "बीमा प्रीमियम के बदले निश्चित जोखिमों से वित्तीय सुरक्षा देता है। यह अप्रत्याशित नुकसान संभालने में मदद करता है।",
-      "mr": "विमा प्रीमियमच्या बदल्यात ठरावीक जोखमींपासून आर्थिक संरक्षण देतो. तो अनपेक्षित नुकसान हाताळण्यास मदत करतो."
-    },
-    "points": {
-      "en": [
-        "Types: life, health, fire, marine and motor insurance.",
-        "Premium is the payment for cover; a claim is a request after an insured event.",
-        "Insurance reduces financial impact; it does not remove risk itself."
-      ],
-      "hi": [
-        "प्रकार: जीवन, स्वास्थ्य, अग्नि, समुद्री और मोटर बीमा।",
-        "प्रीमियम सुरक्षा का भुगतान है; दावा बीमित घटना के बाद अनुरोध है।",
-        "बीमा नुकसान का वित्तीय प्रभाव घटाता है, जोखिम समाप्त नहीं करता।"
-      ],
-      "mr": [
-        "प्रकार: जीवन, आरोग्य, अग्नि, सागरी आणि वाहन विमा.",
-        "प्रीमियम म्हणजे संरक्षणासाठी भरलेली रक्कम; दावा म्हणजे घटनेनंतर भरपाईची मागणी.",
-        "विमा आर्थिक परिणाम कमी करतो; जोखीम नाहीशी करत नाही."
-      ]
-    },
-    "example": {
-      "en": "A company may insure its factory, goods in transit or vehicles.",
-      "hi": "A company may insure its factory, goods in transit or vehicles.",
-      "mr": "A company may insure its factory, goods in transit or vehicles."
-    }
-  },
-  "communication": {
-    "emoji": "📡",
-    "title": {
-      "en": "Communication",
-      "hi": "संचार",
-      "mr": "संवाद"
-    },
-    "category": "support",
-    "intro": {
-      "en": "Communication is the exchange of information. It helps buyers, sellers, banks and transport services coordinate.",
-      "hi": "संचार जानकारी का आदान-प्रदान है। यह खरीदारों, विक्रेताओं, बैंकों और परिवहन सेवाओं में तालमेल बनाता है।",
-      "mr": "संवाद म्हणजे माहितीची देवाणघेवाण. तो खरेदीदार, विक्रेते, बँका आणि वाहतूक सेवांमध्ये समन्वय साधतो."
-    },
-    "points": {
-      "en": [
-        "Forms: verbal, written, non-verbal and electronic.",
-        "Examples: phone, letters, email, websites, messaging and video calls.",
-        "Networks use devices, towers, cables and data systems to carry information."
-      ],
-      "hi": [
-        "रूप: मौखिक, लिखित, अमौखिक और इलेक्ट्रॉनिक।",
-        "उदाहरण: फोन, पत्र, ईमेल, वेबसाइट और वीडियो कॉल।",
-        "नेटवर्क उपकरणों, टावरों और केबल से जानकारी पहुँचाते हैं।"
-      ],
-      "mr": [
-        "प्रकार: मौखिक, लेखी, अमौखिक आणि इलेक्ट्रॉनिक.",
-        "उदाहरणे: फोन, पत्र, ईमेल, वेबसाइट आणि व्हिडिओ कॉल.",
-        "जाळे उपकरणे, टॉवर व केबलद्वारे माहिती पोहोचवतात."
-      ]
-    },
-    "example": {
-      "en": "A retailer messages a supplier to confirm an order.",
-      "hi": "A retailer messages a supplier to confirm an order.",
-      "mr": "A retailer messages a supplier to confirm an order."
-    }
-  },
-  "shopping-mall": {
-    "emoji": "🛍️",
-    "title": {
-      "en": "Shopping Mall",
-      "hi": "शॉपिंग मॉल",
-      "mr": "शॉपिंग मॉल"
-    },
-    "category": "business",
-    "intro": {
-      "en": "A shopping mall brings different shops, restaurants, entertainment and services together in one planned place.",
-      "hi": "शॉपिंग मॉल एक नियोजित स्थान पर दुकानें, रेस्तराँ, मनोरंजन और सेवाएँ एक साथ लाता है।",
-      "mr": "शॉपिंग मॉल एका नियोजित ठिकाणी दुकाने, उपाहारगृहे, मनोरंजन आणि सेवा एकत्र आणतो."
-    },
-    "points": {
-      "en": [
-        "Facilities: retail shops, restaurants, entertainment, ATM, parking and customer services.",
-        "Malls create jobs in sales, security, cleaning, food, management and maintenance.",
-        "Shared facilities and customer visits benefit retailers."
-      ],
-      "hi": [
-        "सुविधाएँ: दुकानें, रेस्तराँ, मनोरंजन, ATM, पार्किंग और ग्राहक सेवाएँ।",
-        "रोजगार: बिक्री, सुरक्षा, सफाई, भोजन और प्रबंधन।",
-        "साझा सुविधाओं से दुकानदारों को लाभ मिलता है।"
-      ],
-      "mr": [
-        "सुविधा: दुकाने, उपाहारगृहे, मनोरंजन, ATM, पार्किंग आणि ग्राहक सेवा.",
-        "रोजगार: विक्री, सुरक्षा, स्वच्छता, अन्नसेवा आणि व्यवस्थापन.",
-        "सामायिक सुविधांचा दुकानदारांना फायदा होतो."
-      ]
-    },
-    "example": {
-      "en": "A mall is an example of organised retail and service activity.",
-      "hi": "A mall is an example of organised retail and service activity.",
-      "mr": "A mall is an example of organised retail and service activity."
-    }
-  },
-  "service-sector": {
-    "emoji": "🏥",
-    "title": {
-      "en": "Service Sector",
-      "hi": "सेवा क्षेत्र",
-      "mr": "सेवा क्षेत्र"
-    },
-    "category": "business",
-    "intro": {
-      "en": "The service sector provides useful activities instead of physical goods, such as healthcare, education, hotels and tourism.",
-      "hi": "सेवा क्षेत्र भौतिक वस्तुओं के बजाय उपयोगी सेवाएँ देता है, जैसे स्वास्थ्य, शिक्षा, होटल और पर्यटन।",
-      "mr": "सेवा क्षेत्र भौतिक वस्तूंऐवजी आरोग्य, शिक्षण, हॉटेल आणि पर्यटन यांसारख्या सेवा पुरवते."
-    },
-    "points": {
-      "en": [
-        "Examples: hospitals, schools, hotels, tourism, banking and communication.",
-        "Services may be provided by private businesses, government or non-profit organisations.",
-        "The sector creates jobs and improves quality of life."
-      ],
-      "hi": [
-        "उदाहरण: अस्पताल, स्कूल, होटल, पर्यटन, बैंकिंग और संचार।",
-        "सेवाएँ निजी व्यवसाय, सरकार या गैर-लाभकारी संगठन दे सकते हैं।",
-        "यह रोजगार और जीवन की गुणवत्ता बढ़ाता है।"
-      ],
-      "mr": [
-        "उदाहरणे: रुग्णालये, शाळा, हॉटेल, पर्यटन, बँकिंग आणि संवाद.",
-        "सेवा खाजगी व्यवसाय, शासन किंवा ना-नफा संस्था देतात.",
-        "यातून रोजगार व जीवनमान सुधारते."
-      ]
-    },
-    "example": {
-      "en": "A hospital provides healthcare and a school provides education.",
-      "hi": "A hospital provides healthcare and a school provides education.",
-      "mr": "A hospital provides healthcare and a school provides education."
-    }
-  },
-  "stock-market": {
-    "emoji": "📈",
-    "title": {
-      "en": "Stock Market",
-      "hi": "शेयर बाजार",
-      "mr": "शेअर बाजार"
-    },
-    "category": "modern",
-    "intro": {
-      "en": "A stock market is a regulated marketplace where shares are bought and sold. A share represents a unit of ownership in a company.",
-      "hi": "शेयर बाजार विनियमित बाजार है जहाँ शेयर खरीदे-बेचे जाते हैं। शेयर कंपनी में स्वामित्व की इकाई है।",
-      "mr": "शेअर बाजार नियंत्रित बाजारपेठ आहे जिथे शेअर्सची खरेदी-विक्री होते. शेअर म्हणजे कंपनीतील मालकीचा भाग."
-    },
-    "points": {
-      "en": [
-        "Companies may raise capital by issuing shares; investors face the risk of prices rising or falling.",
-        "India’s major exchanges are NSE and BSE. SEBI regulates the securities market.",
-        "Prices can change with demand, supply, company performance and expectations."
-      ],
-      "hi": [
-        "कंपनियाँ शेयर जारी करके पूँजी जुटाती हैं; कीमतें बढ़ या घट सकती हैं।",
-        "भारत के प्रमुख एक्सचेंज NSE और BSE हैं। SEBI बाजार को नियंत्रित करता है।",
-        "कीमतें मांग, आपूर्ति और कंपनी के प्रदर्शन से प्रभावित होती हैं।"
-      ],
-      "mr": [
-        "कंपन्या शेअर्सद्वारे भांडवल उभारतात; किंमत वाढू किंवा घटू शकते.",
-        "NSE आणि BSE प्रमुख बाजार आहेत. SEBI प्रतिभूती बाजाराचे नियमन करते.",
-        "किंमतींवर मागणी, पुरवठा आणि कंपनीची कामगिरी परिणाम करतात."
-      ]
-    },
-    "example": {
-      "en": "The activity on this page uses imaginary money and prices only.",
-      "hi": "The activity on this page uses imaginary money and prices only.",
-      "mr": "The activity on this page uses imaginary money and prices only."
-    }
-  },
-  "digital-commerce": {
-    "emoji": "📱",
-    "title": {
-      "en": "Digital Commerce",
-      "hi": "डिजिटल वाणिज्य",
-      "mr": "डिजिटल वाणिज्य"
-    },
-    "category": "modern",
-    "intro": {
-      "en": "Digital commerce uses websites, apps and electronic tools for buying, selling and payments.",
-      "hi": "डिजिटल वाणिज्य खरीद-बिक्री और भुगतान के लिए वेबसाइट, ऐप और इलेक्ट्रॉनिक साधनों का उपयोग करता है।",
-      "mr": "डिजिटल वाणिज्य खरेदी-विक्री व पेमेंटसाठी वेबसाइट, अॅप आणि इलेक्ट्रॉनिक साधने वापरते."
-    },
-    "points": {
-      "en": [
-        "Examples: e-commerce, mobile shopping, UPI, QR payments and online booking.",
-        "UPI supports instant bank-to-bank transfers through enabled apps.",
-        "Use trusted apps; check the recipient and never share your UPI PIN or OTP."
-      ],
-      "hi": [
-        "उदाहरण: ई-कॉमर्स, मोबाइल शॉपिंग, UPI, QR भुगतान और ऑनलाइन बुकिंग।",
-        "UPI समर्थित ऐप से तुरंत बैंक हस्तांतरण करता है।",
-        "विश्वसनीय ऐप उपयोग करें और PIN/OTP साझा न करें।"
-      ],
-      "mr": [
-        "उदाहरणे: ई-कॉमर्स, मोबाइल खरेदी, UPI, QR पेमेंट आणि ऑनलाइन बुकिंग.",
-        "UPI अॅपद्वारे त्वरित बँक हस्तांतरण करते.",
-        "विश्वासार्ह अॅप वापरा आणि PIN/OTP सांगू नका."
-      ]
-    },
-    "example": {
-      "en": "The QR demo is a mock activity; it never transfers money.",
-      "hi": "The QR demo is a mock activity; it never transfers money.",
-      "mr": "The QR demo is a mock activity; it never transfers money."
-    }
-  },
-  "taxation": {
-    "emoji": "🏛️",
-    "title": {
-      "en": "Government and Taxation",
-      "hi": "सरकार और कराधान",
-      "mr": "शासन आणि करप्रणाली"
-    },
-    "category": "modern",
-    "intro": {
-      "en": "Taxes are compulsory payments collected by government to fund public services and development.",
-      "hi": "कर सरकार द्वारा सार्वजनिक सेवाओं और विकास के लिए एकत्र किए जाने वाले अनिवार्य भुगतान हैं।",
-      "mr": "कर म्हणजे सार्वजनिक सेवा आणि विकासासाठी शासनाकडून गोळा केलेली अनिवार्य रक्कम."
-    },
-    "points": {
-      "en": [
-        "Direct tax is paid directly by the person or organisation, such as income tax.",
-        "Indirect tax is collected on the supply of goods or services; GST is an important example in India.",
-        "Tax laws and rates can change; this page explains only basic concepts."
-      ],
-      "hi": [
-        "प्रत्यक्ष कर सीधे दिया जाता है, जैसे आयकर।",
-        "अप्रत्यक्ष कर वस्तुओं या सेवाओं की आपूर्ति पर लगता है; GST इसका उदाहरण है।",
-        "कर कानून बदल सकते हैं; यह पृष्ठ मूल बातें बताता है।"
-      ],
-      "mr": [
-        "प्रत्यक्ष कर थेट भरला जातो, उदा. आयकर.",
-        "अप्रत्यक्ष कर वस्तू किंवा सेवांच्या पुरवठ्यावर गोळा होतो; GST हे उदाहरण आहे.",
-        "कर कायदे बदलू शकतात; हे पृष्ठ मूलभूत माहिती देते."
-      ]
-    },
-    "example": {
-      "en": "Tax revenue supports roads, schools, hospitals and public facilities.",
-      "hi": "Tax revenue supports roads, schools, hospitals and public facilities.",
-      "mr": "Tax revenue supports roads, schools, hospitals and public facilities."
-    }
-  },
-  "companies": {
-    "emoji": "🏢",
-    "title": {
-      "en": "Companies in Commerce",
-      "hi": "वाणिज्य में कंपनियाँ",
-      "mr": "वाणिज्यातील कंपन्या"
-    },
-    "category": "business",
-    "intro": {
-      "en": "Companies organise people, capital and resources to produce goods or provide services.",
-      "hi": "कंपनियाँ वस्तुओं के उत्पादन या सेवाएँ देने के लिए लोगों, पूँजी और संसाधनों को संगठित करती हैं।",
-      "mr": "कंपन्या वस्तू तयार करण्यासाठी किंवा सेवा देण्यासाठी लोक, भांडवल व साधने एकत्र करतात."
-    },
-    "points": {
-      "en": [
-        "Examples in India: Tata Group, Reliance Industries, Infosys, Amul and HDFC Bank.",
-        "Companies operate in manufacturing, retail, technology, food, finance and services.",
-        "They connect with suppliers, workers, banks, transporters, customers and government."
-      ],
-      "hi": [
-        "भारत के उदाहरण: Tata Group, Reliance Industries, Infosys, Amul और HDFC Bank।",
-        "कंपनियाँ निर्माण, खुदरा, तकनीक, खाद्य, वित्त और सेवाओं में काम करती हैं।",
-        "वे आपूर्तिकर्ताओं, कर्मचारियों, बैंकों और ग्राहकों से जुड़ती हैं।"
-      ],
-      "mr": [
-        "भारतातील उदाहरणे: Tata Group, Reliance Industries, Infosys, Amul आणि HDFC Bank.",
-        "कंपन्या उत्पादन, किरकोळ विक्री, तंत्रज्ञान, अन्न, वित्त व सेवांत काम करतात.",
-        "त्या पुरवठादार, कर्मचारी, बँका आणि ग्राहकांशी जोडलेल्या असतात."
-      ]
-    },
-    "example": {
-      "en": "These are examples to understand different business sectors.",
-      "hi": "These are examples to understand different business sectors.",
-      "mr": "These are examples to understand different business sectors."
-    }
-  },
-  "commerce-network": {
-    "emoji": "🔗",
-    "title": {
-      "en": "How Commerce City Connects",
-      "hi": "वाणिज्य नगरी कैसे जुड़ी है",
-      "mr": "वाणिज्य नगरी कशी जोडली आहे"
-    },
-    "category": "business",
-    "intro": {
-      "en": "A single everyday product depends on many people, organisations and support services before it reaches a customer.",
-      "hi": "एक सामान्य उत्पाद भी ग्राहक तक पहुँचने से पहले कई लोगों, संगठनों और सहायक सेवाओं पर निर्भर करता है।",
-      "mr": "एक साधी वस्तू ग्राहकांपर्यंत पोहोचण्यापूर्वी अनेक लोक, संस्था आणि सहाय्यक सेवांवर अवलंबून असते."
-    },
-    "points": {
-      "en": [
-        "Biscuit chain: farm → factory → transport → warehouse → wholesaler → retailer → consumer.",
-        "Banks support payments and loans; insurance helps manage specified risks; communication coordinates orders.",
-        "Commerce connects production, trade and auxiliaries to trade."
-      ],
-      "hi": [
-        "बिस्कुट श्रृंखला: खेत → कारखाना → परिवहन → गोदाम → थोक व्यापारी → खुदरा व्यापारी → ग्राहक।",
-        "बैंक भुगतान और ऋण में मदद करते हैं; बीमा जोखिम संभालता है; संचार तालमेल बनाता है।",
-        "वाणिज्य उत्पादन, व्यापार और सहायक गतिविधियों को जोड़ता है।"
-      ],
-      "mr": [
-        "बिस्किट साखळी: शेत → कारखाना → वाहतूक → गोदाम → घाऊक विक्रेता → किरकोळ विक्रेता → ग्राहक.",
-        "बँका पेमेंट व कर्जास मदत करतात; विमा जोखीम हाताळतो; संवाद समन्वय साधतो.",
-        "वाणिज्य उत्पादन, व्यापार आणि सहाय्यक क्रिया जोडते."
-      ]
-    },
-    "example": {
-      "en": "Follow the animated journey below to see how the biscuit reaches a customer.",
-      "hi": "Follow the animated journey below to see how the biscuit reaches a customer.",
-      "mr": "Follow the animated journey below to see how the biscuit reaches a customer."
-    }
-  }
-};
+/* Topic list + ENGLISH lessons. Hindi is in topics-hi.js, Marathi in topics-mr.js.
+   Lesson fields: t title, i introduction, s [heading, explanation] pairs,
+   f important functions, e real-life examples, p key points, d diagram labels. */
+(function () {
+  "use strict";
+  var CC = window.CC;
+  /* id (= file name in pages/), icon, category, related topics, diagram icons */
+  CC.META = [
+    ["introduction", "🏙️", "catBasics", ["commerce-network", "trade", "production"], "🏭 🔄 🧰 🧒"],
+    ["production", "🏭", "catGoods", ["transportation", "warehousing", "trade"], "🛒 ⚙️ 🔬 📦 🚚"],
+    ["trade", "🤝", "catGoods", ["shopping-mall", "transportation", "banking"], "🏭 🏪 🛒 🧒"],
+    ["banking", "🏦", "catMoney", ["digital-commerce", "insurance", "stock-market"], "👥 🏦 🏗️ 💹"],
+    ["transportation", "🚚", "catGoods", ["warehousing", "trade", "production"], "🏭 📦 🏪 🧒"],
+    ["warehousing", "📦", "catGoods", ["transportation", "insurance", "trade"], "📥 🔎 🗄️ 📤"],
+    ["insurance", "🛡️", "catMoney", ["banking", "transportation", "warehousing"], "💵 🤲 ⚠️ 📝"],
+    ["communication", "📡", "catServices", ["digital-commerce", "trade", "service-sector"], "🙋 ✉️ 📡 👂 ↩️"],
+    ["shopping-mall", "🛍️", "catGoods", ["trade", "service-sector", "digital-commerce"], "🏭 🏪 🛍️ 🧒"],
+    ["service-sector", "🏥", "catServices", ["communication", "banking", "insurance"], "🙋 🤝 ✅ 🌱"],
+    ["stock-market", "📈", "catMoney", ["banking", "companies", "taxation"], "🏢 📄 🏛️ 👥"],
+    ["digital-commerce", "📱", "catServices", ["banking", "communication", "shopping-mall"], "🔍 🛒 📲 🚚 ⭐"],
+    ["taxation", "🏛️", "catServices", ["trade", "companies", "service-sector"], "👥 🏛️ 📊 🛣️"],
+    ["companies", "🏢", "catBasics", ["stock-market", "production", "taxation"], "💡 🏭 👷 💰"],
+    ["commerce-network", "🔗", "catBasics", ["introduction", "production", "transportation"], "🏭 🚚 📦 🏪 🛒 🧒"]
+  ].map(function (m) { return { id: m[0], icon: m[1], cat: m[2], rel: m[3], flow: m[4].split(" ") }; });
+  CC.ORDER = CC.META.map(function (m) { return m.id; });
+  CC.TOPICS = {};
+  CC.topic = function (id) { return CC.TOPICS[CC.lang][id]; };
+
+  CC.TOPICS.en = {
+    "introduction": {
+      t: "Introduction to Commerce City", i: "Commerce means all the activities that help goods and services travel from the producer to the person who uses them.",
+      s: [["What is commerce?", "Buying and selling is called trade. Commerce is bigger: it includes trade plus the helpers of trade, such as transport, banking, insurance, warehousing, communication and advertising."],
+        ["What is Commerce City?", "It is an imaginary modern city. Each building stands for one activity, so you can see how the parts of an economy work."],
+        ["Why are they connected?", "A factory needs money from a bank, trucks to move goods, a warehouse to store them and shops to sell them. If one stops, others are affected."],
+        ["Commerce in daily life", "The milk, notebook and phone you use reached you because many people and services cooperated."]],
+      f: ["Moves goods from where they are made to where they are needed", "Creates jobs and income", "Gives consumers more choice", "Helps the economy grow"],
+      e: ["Your school uniform: cotton farm, mill, tailor, shop, you", "A morning packet of milk from a dairy", "Ordering a book online"],
+      p: ["Commerce = trade + aids to trade", "Producer makes; consumer uses", "All activities depend on one another"],
+      d: ["Production", "Exchange", "Support services", "Consumer"] },
+    "production": {
+      t: "Production Factory", i: "Production means making useful goods by changing raw materials into finished products.",
+      s: [["Raw materials and finished goods", "Raw materials are the basic inputs, such as cotton or wheat. Finished goods are ready to use, such as shirts or flour."],
+        ["Purchasing", "The factory buys materials of the right quality, quantity and price."],
+        ["Processing and manufacturing", "Processing prepares a material, for example by cleaning it. Manufacturing uses workers and machines to turn it into a new product."],
+        ["Quality checking", "Samples are tested so that unsafe or faulty goods do not reach people."],
+        ["Packaging and distribution", "Packaging protects goods and gives information. Distribution sends them to warehouses, traders and shops."]],
+      f: ["Buying inputs", "Processing and manufacturing", "Checking quality", "Packing and dispatching"],
+      e: ["Cotton becomes clothes", "Sugarcane becomes sugar", "Wheat becomes flour"],
+      p: ["Production adds value to raw materials", "Quality checks protect consumers", "Factories give employment"],
+      d: ["Purchasing", "Processing", "Quality check", "Packaging", "Distribution"] },
+    "trade": {
+      t: "Trade", i: "Trade means buying and selling goods and services, usually for money.",
+      s: [["Internal trade", "Trade inside one country, for example Nashik grapes sold in Delhi."],
+        ["Wholesale trade", "A wholesaler buys in large quantities from producers and sells smaller lots to shopkeepers."],
+        ["Retail trade", "A retailer sells small quantities directly to consumers, like your neighbourhood grocery."],
+        ["External trade", "Trade between countries. Import means buying from another country. Export means selling to another country."],
+        ["Entrepot trade", "Goods are imported only to be exported again to a third country, sometimes after packing or sorting. Singapore is well known for this."]],
+      f: ["Connects producers with consumers", "Makes goods available in different places", "Earns foreign money through exports", "Gives employment"],
+      e: ["India exports tea, spices and software services", "India imports crude oil", "A kirana shop selling soap is retail trade"],
+      p: ["Internal = within a country; external = between countries", "Wholesale sells in bulk; retail sells to consumers", "Entrepot = import to re-export"],
+      d: ["Producer", "Wholesaler", "Retailer", "Consumer"] },
+    "banking": {
+      t: "Banking", i: "A bank keeps money safely, lends it to people who need it and helps to make payments.",
+      s: [["Reserve Bank of India (RBI)", "RBI is India's central bank. It issues currency notes, regulates banks and manages the country's money supply."],
+        ["Types of banks", "Commercial banks serve the public and businesses. Cooperative banks are owned by their members. Development banks give long-term finance for industry, farming and infrastructure, for example NABARD and SIDBI."],
+        ["Deposits and loans", "A deposit is money kept in a bank; it may earn interest (extra money). A loan is borrowed money that must be returned with interest."],
+        ["Money transfer and ATM", "Money can be sent using NEFT, RTGS, IMPS or UPI. An ATM (Automated Teller Machine) gives cash and account services at any hour."],
+        ["Cards and online banking", "A debit card spends your own money. A credit card borrows from the bank and you repay later. Internet banking and mobile banking let you use your account from a computer or phone."]],
+      f: ["Accepting deposits", "Giving loans", "Transferring money", "Providing cards and digital services"],
+      e: ["A student opens a savings account", "A farmer takes a crop loan", "A shopkeeper receives money by UPI"],
+      p: ["RBI regulates banking in India", "Debit = your money; credit = borrowed money", "Never share your PIN, password or OTP"],
+      d: ["Savers deposit", "Bank", "Loans to borrowers", "Economic growth"] },
+    "transportation": {
+      t: "Transportation", i: "Transportation is the movement of people and goods from one place to another.",
+      s: [["Road", "Trucks and vans reach villages and doorsteps. Good for short and medium distances."],
+        ["Railway", "Carries heavy goods over long distances at low cost."],
+        ["Air", "The fastest and usually costliest way. Good for urgent, light or valuable goods."],
+        ["Water", "Ships are slow but carry huge loads cheaply. Most international goods travel by sea."],
+        ["Connecting the city", "Transport brings raw materials to factories and takes finished goods to warehouses, markets and consumers."]],
+      f: ["Moving raw materials and goods", "Adding place value (goods reach where needed)", "Linking regions and countries", "Creating jobs"],
+      e: ["Coal carried by goods train", "Medicines sent by air", "Containers leaving Mumbai's ports"],
+      p: ["Choose a mode by speed, cost, distance and type of goods", "Road gives door-to-door service", "Sea is the backbone of world trade"],
+      d: ["Factory", "Warehouse", "Market", "Consumer"] },
+    "warehousing": {
+      t: "Warehousing", i: "Warehousing means storing goods safely from the time they are produced until they are needed.",
+      s: [["Private warehouses", "Owned and used by a single business."],
+        ["Public warehouses", "Anyone can rent space by paying a fee."],
+        ["Government warehouses", "Run by government bodies, for example to store food grain."],
+        ["Bonded warehouses", "Licensed under customs control. Imported goods can be kept there before import duty (a tax) is paid."],
+        ["Cooperative warehouses", "Owned by a cooperative society for its members, such as farmers."]],
+      f: ["Storage of goods", "Protection from damage, pests and theft", "Maintaining supply all year", "Price stability by balancing supply and demand", "Supporting distribution"],
+      e: ["Wheat stored after harvest and sold all year", "Cold storage for fruit and vaccines", "An online shopping company's stock centre"],
+      p: ["Warehousing adds time value", "It prevents shortages and waste", "Bonded means duty is not yet paid"],
+      d: ["Receive goods", "Check", "Store safely", "Dispatch"] },
+    "insurance": {
+      t: "Insurance", i: "Insurance is an agreement in which a company promises to pay for certain losses, in return for a small regular payment.",
+      s: [["Premium", "The amount you pay to the insurer is called the premium."],
+        ["Risk protection", "Many people pay premiums into a common pool. The few who suffer a covered loss are paid from it, so one person does not bear it all."],
+        ["Life and health insurance", "Life insurance supports the family if the insured person dies. Health insurance helps pay medical bills."],
+        ["Fire, marine and motor insurance", "Fire insurance covers damage by fire. Marine insurance covers ships and cargo. Motor insurance covers vehicles; third-party cover is compulsory for vehicles on Indian roads."],
+        ["For businesses and people", "After a loss, the claim money helps a business restart and a family stay financially secure. Terms and exclusions decide what is paid."]],
+      f: ["Sharing risk", "Paying valid claims", "Giving confidence to do business", "Encouraging saving (some life policies)"],
+      e: ["A shop insured against fire", "Cargo insured during a sea voyage", "A family health policy"],
+      p: ["Premium is the price of protection", "Insurance does not stop accidents; it reduces money loss", "Read the policy and tell the truth on the form"],
+      d: ["Premiums paid", "Common pool", "Loss happens", "Claim paid"] },
+    "communication": {
+      t: "Communication", i: "Communication means sharing information so that the other person understands it.",
+      s: [["Verbal and written", "Verbal communication uses spoken words. Written communication uses letters, bills, reports and messages, which keep a record."],
+        ["Non-verbal", "Meaning shared without words: gestures, facial expressions, signs and symbols."],
+        ["Electronic", "Messages sent by electronic devices: phone calls, video calls, email and chat."],
+        ["Mobile phones, internet and email", "Mobile phones let us talk from almost anywhere. The internet is a worldwide network of computers. Email sends written messages and files in seconds."],
+        ["Towers and networks", "A communication tower carries antennas that exchange radio signals with phones. Linked towers, cables and computers form a network."],
+        ["Why commerce needs it", "Orders, payments, delivery tracking, advertising and customer help all depend on quick, clear communication."]],
+      f: ["Placing and confirming orders", "Advertising", "Tracking deliveries", "Solving customer problems"],
+      e: ["A shopkeeper orders stock by phone", "An emailed bill", "A green tick shown after payment"],
+      p: ["Good communication is clear and two-way", "Feedback shows the message was understood", "Networks connect markets"],
+      d: ["Sender", "Message", "Channel", "Receiver", "Feedback"] },
+    "shopping-mall": {
+      t: "Shopping Mall", i: "A shopping mall is a large building with many shops and services under one roof.",
+      s: [["Retail shops", "Shops sell clothes, books, electronics, groceries and more directly to consumers."],
+        ["Restaurants and entertainment", "Food courts, cinemas and play areas make a mall a place to spend time."],
+        ["Customer services", "Parking, help desks, washrooms, lifts, ramps and easy payment."],
+        ["Employment", "Malls give work to sales staff, cooks, cleaners, security guards, technicians and managers."],
+        ["Wholesalers, retailers, consumers", "Wholesalers supply retailers in bulk. Retailers in the mall sell single items to consumers, and pass customer demand back up the chain."]],
+      f: ["Selling many goods in one place", "Providing services and leisure", "Creating jobs", "Showing new products"],
+      e: ["Buying shoes from a brand store", "Watching a film and eating at the food court", "Exchanging a wrong size at the counter"],
+      p: ["Mall shops are mostly retailers", "Variety saves time", "Keep your bill for returns"],
+      d: ["Producer", "Wholesaler", "Retail shop", "Consumer"] },
+    "service-sector": {
+      t: "Service Sector", i: "A service is useful work done for someone. You cannot touch it or store it like a product.",
+      s: [["Hospitals", "Doctors and nurses provide health care."],
+        ["Educational institutions", "Schools and colleges provide knowledge and skills."],
+        ["Hotels and tourism", "They offer stay, food and travel, and support local shops, guides and artisans."],
+        ["Banking and professional services", "Bankers, accountants, lawyers, engineers and software developers offer expert help."],
+        ["Importance", "Services form the largest part of India's economy, more than half of its value added, and employ many people."]],
+      f: ["Caring for health and education", "Supporting industry and trade", "Creating skilled jobs", "Earning foreign money (IT, tourism)"],
+      e: ["A doctor's consultation", "A hotel stay during a trip", "Software made for a foreign client"],
+      p: ["Services are intangible (cannot be touched)", "Goods are products; services are activities", "Services improve quality of life"],
+      d: ["Customer need", "Service given", "Satisfaction", "Better life"] },
+    "stock-market": {
+      t: "Stock Market", i: "A stock market is where shares of companies are bought and sold.",
+      s: [["Shares and investors", "A share is a small part of ownership in a company. A person who puts money in to get a return is an investor."],
+        ["Stock exchanges", "An exchange is the organised market. India's two main ones are the National Stock Exchange (NSE) and BSE, formerly the Bombay Stock Exchange."],
+        ["SEBI", "The Securities and Exchange Board of India makes rules and protects investors."],
+        ["Raising capital", "Capital is money used to run or grow a business. A company may first sell shares to the public through an IPO (Initial Public Offering)."],
+        ["Why prices change", "If more people want to buy (demand), price tends to rise. If more want to sell (supply), it tends to fall. Company performance, news and the economy affect this."],
+        ["Risk", "Share prices can fall and money can be lost. This page is for learning only."]],
+      f: ["Helping companies raise money", "Letting investors buy and sell", "Showing market prices openly", "Sharing ownership"],
+      e: ["A company sells new shares to build a factory", "Profits rise and more people want the share", "A share falls after weak results"],
+      p: ["Share = part ownership", "SEBI is the regulator", "Returns are never guaranteed"],
+      d: ["Company", "Issues shares", "Stock exchange", "Investors"] },
+    "digital-commerce": {
+      t: "Digital Commerce", i: "Digital commerce means buying, selling and paying with the help of the internet and electronic devices.",
+      s: [["E-commerce and online shopping", "E-commerce is business done online. Customers choose goods on a website or app and receive them at home."],
+        ["UPI", "Unified Payments Interface, run by NPCI, moves money instantly between bank accounts using a phone."],
+        ["QR code payments", "A QR code is a square pattern that stores information. Scanning a shop's code fills in its payment details."],
+        ["Digital transactions", "Any payment made electronically, such as by UPI, card or net banking."],
+        ["Advantages and care", "It is fast, convenient, available all day and leaves a record. Use trusted apps and never share your PIN or OTP."]],
+      f: ["Online ordering", "Cashless payment", "Automatic records and bills", "Reaching far-away customers"],
+      e: ["Paying a vegetable seller by QR", "Booking a train ticket online", "A small craft maker selling across India"],
+      p: ["You never need a PIN to receive money", "Check the name before paying", "Report fraud quickly (helpline 1930)"],
+      d: ["Browse", "Order", "Pay", "Deliver", "Review"] },
+    "taxation": {
+      t: "Government and Taxation", i: "A tax is a compulsory payment to the government, used to run the country and provide public services.",
+      s: [["Role of government in commerce", "It makes laws, protects consumers, keeps competition fair, gives licences and supports businesses."],
+        ["Direct tax", "Paid directly by the person or business on whom it is charged. Income tax is a tax on income; since April 2026 it is governed by the Income-tax Act, 2025."],
+        ["Indirect tax", "Collected by a seller and included in the price, so the buyer bears it."],
+        ["GST", "Goods and Services Tax, started in 2017, is India's main indirect tax. Since 22 September 2025 most items are taxed at 5% or 18%, some at 40%, and many essentials are exempt. Rates can change."],
+        ["Public facilities and infrastructure", "Tax money helps build roads, railways, schools, hospitals, water supply and digital networks."]],
+      f: ["Making and enforcing rules", "Collecting taxes", "Building infrastructure", "Protecting consumers and the needy"],
+      e: ["GST shown on a restaurant bill", "Income tax on a salary", "A new highway that speeds up delivery"],
+      p: ["Income tax is direct; GST is indirect", "Ask for a bill", "Taxes pay for shared facilities"],
+      d: ["People and businesses", "Government", "Budget", "Public facilities"] },
+    "companies": {
+      t: "Major Indian Companies", i: "Large companies make products, offer services, create jobs and pay taxes. These examples are only for learning.",
+      s: [["Tata Group", "A group of companies working in steel, vehicles, software services, consumer goods, hotels, power and more."],
+        ["Reliance Industries", "Works in energy and petrochemicals, retail stores and, through Jio, digital and telecom services."],
+        ["Infosys", "Provides software, technology and consulting services to clients in many countries."],
+        ["Amul", "A dairy brand built on a cooperative movement in Gujarat, owned through milk producers' societies."],
+        ["HDFC Bank", "A private sector bank offering accounts, loans, cards and digital banking."]],
+      f: ["Producing goods and services", "Employing people", "Paying taxes", "Exporting and innovating"],
+      e: ["Steel used in buildings", "Milk and butter from farmer cooperatives", "Software that runs services abroad"],
+      p: ["Companies and cooperatives have different ownership", "Business activity creates jobs", "No affiliation or endorsement is implied"],
+      d: ["Idea and capital", "Production or service", "Jobs", "Income and taxes"] },
+    "commerce-network": {
+      t: "How Everything Connects", i: "Follow one packet of biscuits and see how the whole city works as a team.",
+      s: [["The main path", "Factory → Transport → Warehouse → Wholesaler → Retailer → Consumer. Transport is also used between the later stops."],
+        ["Banking and digital payments", "Banks lend money and move payments safely between every partner."],
+        ["Insurance and communication", "Insurance covers risks such as fire or accidents. Phones and the internet carry orders and tracking."],
+        ["Government and tax", "Food-safety and labelling rules protect consumers. GST is charged along the chain, and earlier tax paid can be set off (input tax credit)."],
+        ["Goods, money, information", "Goods flow towards the consumer, money flows back to the producer, and information flows both ways."]],
+      f: ["Coordinating many partners", "Delivering on time", "Reducing risk", "Sharing information"],
+      e: ["A truck strike can leave shop shelves empty", "A festival order rises, so the factory makes more", "A warehouse fire claim is paid by the insurer"],
+      p: ["No activity works alone", "Each step adds value", "A break in one link affects the chain"],
+      d: ["Factory", "Transport", "Warehouse", "Wholesaler", "Retailer", "Consumer"] }
+  };
+})();

@@ -1,1 +1,75 @@
-(function(){const root=document.getElementById('topicPage');if(!root)return;const slug=root.dataset.topic,d=window.CC_TOPICS[slug];if(!d){root.textContent='Topic not found';return}const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function render(){let l=window.ccLanguage?window.ccLanguage.get():'en',title=d.title[l]||d.title.en,points=d.points[l]||d.points.en,intro=d.intro[l]||d.intro.en,extra='',labels={en:['Key points','Real-life connection','Explore next','Back to city map','Test your knowledge','Mark this topic complete'],hi:['मुख्य बिंदु','वास्तविक जीवन से संबंध','आगे देखें','शहर मानचित्र पर वापस','अपना ज्ञान जाँचें','इस विषय को पूरा चिह्नित करें'],mr:['मुख्य मुद्दे','प्रत्यक्ष जीवनातील संबंध','पुढे पाहा','शहराच्या नकाशावर परत','तुमचे ज्ञान तपासा','हा विषय पूर्ण म्हणून नोंदवा']}[l];if(slug==='production')extra=`<div class="activity-card"><h3>Factory production activity</h3><p>Move raw materials through the production stages.</p><div class="simulation-controls"><select id="factoryStage"><option value="0">Raw material</option><option value="1">Processing</option><option value="2">Manufacturing</option><option value="3">Quality check</option><option value="4">Packaging</option></select><button class="btn btn-primary" id="factoryRun">Show stage</button></div><p id="factoryResult" class="activity-result">Start with raw materials.</p></div>`;if(slug==='transportation')extra=`<div class="activity-card"><h3>Transportation explorer</h3><div class="simulation-controls"><select id="transportMode"><option value="road">Road</option><option value="rail">Rail</option><option value="air">Air</option><option value="water">Water</option></select><button class="btn btn-primary" id="transportRun">Explore mode</button></div><p id="transportResult" class="activity-result"></p></div>`;if(slug==='digital-commerce')extra=`<div class="activity-card"><h3>Mock QR payment demo</h3><p>No bank connection and no real payment.</p><div class="simulation-controls"><input id="mockAmount" type="number" min="1" max="5000" value="120"><button class="btn btn-primary" id="mockPay">Simulate payment</button></div><p id="mockPayResult" class="activity-result"></p></div>`;if(slug==='stock-market')extra=`<div class="activity-card"><h3>Virtual stock-market simulator</h3><p>Imaginary money only. No real shares are bought or sold.</p><div class="stock-price" id="virtualPrice">₹100.00</div><div class="simulation-controls"><button class="btn btn-primary" id="buyVirtual">Buy 1 virtual share</button><button class="btn btn-outline" id="moveMarket">Move market</button></div><p id="virtualStockResult" class="activity-result">Virtual balance: ₹1,000 | Shares: 0</p></div>`;if(slug==='commerce-network')extra=`<div class="activity-card"><h3>Animated biscuit supply chain</h3><p>Watch the packet move from farm to customer.</p><button class="btn btn-primary" id="playChain">Play supply chain</button><div class="chain-track"><div class="chain-step"><span>🌾</span>Farm</div><b class="chain-arrow">→</b><div class="chain-step"><span>🏭</span>Factory</div><b class="chain-arrow">→</b><div class="chain-step"><span>🚚</span>Transport</div><b class="chain-arrow">→</b><div class="chain-step"><span>📦</span>Warehouse</div><b class="chain-arrow">→</b><div class="chain-step"><span>🏪</span>Retail</div><b class="chain-arrow">→</b><div class="chain-step"><span>🧑</span>Consumer</div></div><p id="chainStatus" class="activity-result">Journey ready.</p></div>`;root.innerHTML=`<section class="topic-hero"><span class="topic-emoji">${d.emoji}</span><span class="eyebrow">COMMERCE CITY LEARNING ZONE</span><h1>${esc(title)}</h1><p>${esc(intro)}</p></section><div class="topic-content"><article class="topic-main"><h2>${labels[0]}</h2><ul>${points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="info-callout"><strong>${labels[1]}:</strong> ${esc(d.example[l]||d.example.en)}</div>${extra}<div class="topic-actions"><a href="../dashboard.html">← ${labels[3]}</a><a href="../quiz.html">${labels[4]} →</a><button class="btn btn-outline" id="markComplete">${labels[5]}</button></div></article><aside class="topic-aside"><strong>${labels[2]}</strong><a href="production.html">Production</a><a href="trade.html">Trade</a><a href="banking.html">Banking</a><a href="transportation.html">Transportation</a><a href="commerce-network.html">Connected commerce</a><a href="../notes.html">Study notes</a></aside></div>`;if(window.CC_SIMULATIONS)window.CC_SIMULATIONS.attach(slug);const done=document.getElementById('markComplete');if(done)done.onclick=async()=>{const f=window.ccFirebase;if(!f||!f.ready||!f.auth.currentUser){alert('Login and configure Firebase to save your progress.');return}try{await f.db.collection('users').doc(f.auth.currentUser.uid).collection('progress').doc(slug).set({completed:true,lastVisited:f.timestamp(),updatedAt:f.timestamp()});done.textContent='✓ Saved';}catch(e){alert('Could not save progress. Check Firebase setup and Firestore rules.')}}}render();document.addEventListener('change',e=>{if(e.target.id==='languagePicker')setTimeout(render,0)})})();
+/* Builds each of the 15 topic pages from the data files. */
+(function () {
+  "use strict";
+  var CC = window.CC;
+  var id = document.body.getAttribute("data-topic");
+  var progress = null, visitedFor = null;
+
+  function list(items, cls) {
+    return "<ul class='" + (cls || "") + "'>" + items.map(function (x) { return "<li>" + CC.esc(x) + "</li>"; }).join("") + "</ul>";
+  }
+
+  function completeButton() {
+    var box = CC.$("#completeBox");
+    if (!box) return;
+    if (!window.FB || !FB.user) {
+      box.innerHTML = '<a class="btn ghost" href="../login.html?next=pages/' + id + '.html">' + CC.t("loginToMark") + "</a>";
+      return;
+    }
+    var done = !!(progress && progress[id] && progress[id].completed);
+    box.innerHTML = '<button type="button" class="btn' + (done ? " success" : "") + '" aria-pressed="' + done + '">' + CC.t(done ? "unmark" : "markDone") + '</button> <span role="status"></span>';
+    var button = CC.$("button", box);
+    button.disabled = progress === null;
+    button.onclick = function () {
+      button.disabled = true;
+      FB.saveProgress(id, !done).then(function () {
+        progress[id] = { completed: !done };
+        completeButton();
+      }).catch(function () { button.disabled = false; CC.$("span", box).textContent = CC.t("errGeneric"); });
+    };
+  }
+
+  /* Record the visit (lastVisited) for signed-in users. */
+  document.addEventListener("cc:user", function () {
+    if (!FB.user) { progress = null; visitedFor = null; completeButton(); return; }
+    if (visitedFor === FB.user.uid) { completeButton(); return; }
+    visitedFor = FB.user.uid;
+    completeButton();
+    FB.getProgress().then(function (map) {
+      progress = map;
+      completeButton();
+      return FB.saveProgress(id, !!(map[id] && map[id].completed));
+    }).catch(function (e) { console.warn("Progress not available:", e.message); });
+  });
+
+  CC.register("topic", function (main) {
+    var t = CC.t, esc = CC.esc;
+    var topic = CC.topic(id), meta = CC.META[CC.ORDER.indexOf(id)], n = CC.ORDER.indexOf(id);
+    var before = CC.ORDER[n - 1], after = CC.ORDER[n + 1];
+    var demo = CC.demos && CC.demos[id];
+    document.title = topic.t + " · Commerce City 360°";
+    main.innerHTML =
+      '<section class="hero small"><div class="wrap"><p class="eyebrow">' + t(meta.cat) + " · " + (n + 1) + " / " + CC.ORDER.length + '</p><h1><span aria-hidden="true">' + meta.icon + "</span> " + esc(topic.t) + '</h1><p class="lead">' + esc(topic.i) + "</p></div></section>" +
+      '<div class="wrap topic">' +
+      (demo ? '<section class="panel demo" id="demo" aria-live="off"></section>' : "") +
+      '<section class="panel"><h2>' + t("diagram") + '</h2><ol class="flow">' + topic.d.map(function (label, i) {
+        return '<li><span aria-hidden="true">' + meta.flow[i] + "</span>" + esc(label) + "</li>";
+      }).join("") + "</ol></section>" +
+      '<section class="panel"><h2>' + t("explanation") + '</h2><div class="explain">' + topic.s.map(function (s) {
+        return "<article><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></article>";
+      }).join("") + "</div></section>" +
+      '<div class="two"><section class="panel"><h2>' + t("functions") + "</h2>" + list(topic.f) + '</section><section class="panel"><h2>' + t("examples") + "</h2>" + list(topic.e) + "</section></div>" +
+      '<section class="panel key"><h2>' + t("keyPoints") + "</h2>" + list(topic.p, "ticks") + "</section>" +
+      (id === "commerce-network" ? '<section class="panel key" id="conclusion"><h2>' + t("conclusion") + "</h2><p>" + t("conclusionText") + "</p></section>" : "") +
+      '<div id="completeBox" class="center"></div>' +
+      "<section><h2>" + t("related") + '</h2><div class="chips">' + meta.rel.map(function (r) {
+        return '<a class="chip" href="' + r + '.html">' + esc(CC.topic(r).t) + "</a>";
+      }).join("") + "</div></section>" +
+      '<nav class="pager" aria-label="' + t("prev") + " / " + t("next") + '">' +
+      (before ? '<a href="' + before + '.html">← ' + t("prev") + "<b>" + esc(CC.topic(before).t) + "</b></a>" : "<span></span>") +
+      (after ? '<a class="right" href="' + after + '.html">' + t("next") + " →<b>" + esc(CC.topic(after).t) + "</b></a>" : '<a class="right" href="../quiz.html">' + t("next") + " →<b>" + t("quiz") + "</b></a>") +
+      "</nav></div>";
+    if (demo) demo(CC.$("#demo"));
+    completeButton();
+  });
+})();

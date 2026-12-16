@@ -1,1 +1,62 @@
-(function(){const grid=document.getElementById('topicGrid');if(!grid)return;const data=[['introduction','🏙️','Introduction to Commerce City','The big picture','business'],['production','🏭','Production Factory','Raw materials become finished goods','business'],['trade','🤝','Trade','Buying, selling, imports and exports','business'],['banking','🏦','Banking','Deposits, loans and payments','support'],['transportation','🚚','Transportation','Road, rail, air and water','support'],['warehousing','📦','Warehousing','Store and protect goods','support'],['insurance','🛡️','Insurance','Premiums and risk protection','support'],['communication','📡','Communication','Connect people and organisations','support'],['shopping-mall','🛍️','Shopping Mall','Retail and customer services','business'],['service-sector','🏥','Service Sector','Healthcare, education and tourism','business'],['stock-market','📈','Stock Market','Shares, NSE, BSE and SEBI','modern'],['digital-commerce','📱','Digital Commerce','E-commerce, UPI and QR','modern'],['taxation','🏛️','Government and Taxation','Direct tax, indirect tax and GST','modern'],['companies','🏢','Companies in Commerce','Businesses across the economy','business'],['commerce-network','🔗','How Commerce City Connects','Follow the biscuit supply chain','business']];function draw(){let q=document.getElementById('topicSearch').value.toLowerCase(),f=document.getElementById('topicFilter').value;let shown=data.filter(x=>(f==='all'||x[4]===f)&&(x[2]+' '+x[3]).toLowerCase().includes(q));grid.innerHTML=shown.map(x=>`<a class="topic-tile" href="pages/${x[0]}.html"><span class="tile-icon">${x[1]}</span><span><h3>${x[2]}</h3><p>${x[3]}</p><small>OPEN LEARNING ZONE →</small></span></a>`).join('')||'<p>No topics match your search.</p>'}document.getElementById('topicSearch').oninput=draw;document.getElementById('topicFilter').onchange=draw;draw()})();
+/* Learning dashboard: search, category filters and progress. */
+(function () {
+  "use strict";
+  var CC = window.CC;
+  var query = "", category = "all", progress = null;
+  var CATS = ["all", "catBasics", "catGoods", "catMoney", "catServices"];
+
+  function searchText(id) {
+    var x = CC.topic(id);
+    var all = [x.t, x.i].concat(x.f, x.e, x.p, x.d, x.s.map(function (s) { return s.join(" "); }));
+    return all.join(" ").toLocaleLowerCase();
+  }
+  function drawCards() {
+    var words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    var found = CC.META.filter(function (m) {
+      if (category !== "all" && m.cat !== category) return false;
+      var text = searchText(m.id);
+      return words.every(function (w) { return text.indexOf(w) >= 0; });
+    });
+    CC.$("#cards").innerHTML = found.map(function (m) {
+      var x = CC.topic(m.id), done = progress && progress[m.id] && progress[m.id].completed;
+      return '<a class="card topic-card ' + m.cat + '" href="' + CC.topicUrl(m.id) + '"><span class="icon" aria-hidden="true">' + m.icon + "</span>" +
+        (done ? '<span class="badge">✓ ' + CC.t("done") + "</span>" : "") + "<h3>" + CC.esc(x.t) + "</h3><p>" + CC.esc(x.i) + '</p><span class="more">' + CC.t("open") + " →</span></a>";
+    }).join("");
+    CC.$("#empty").hidden = found.length > 0;
+  }
+  function drawProgress() {
+    var box = CC.$("#progressBox");
+    if (!window.FB || !FB.user) {
+      box.innerHTML = "<p>" + CC.t("loginForProgress") + "</p>";
+      return;
+    }
+    var count = CC.ORDER.filter(function (id) { return progress && progress[id] && progress[id].completed; }).length;
+    box.innerHTML = "<h2>" + CC.t("yourProgress") + ": " + count + " / " + CC.ORDER.length + '</h2><progress max="' + CC.ORDER.length + '" value="' + count + '" aria-label="' + CC.t("yourProgress") + '"></progress>';
+  }
+
+  CC.register("dashboard", function (main) {
+    main.innerHTML = '<section class="hero small"><div class="wrap"><h1>' + CC.t("dashTitle") + "</h1></div></section>" +
+      '<div class="wrap"><section class="panel" id="progressBox"></section><section class="filters"><label for="search">' + CC.t("search") + '</label><input type="search" id="search" placeholder="' + CC.t("searchPh") + '">' +
+      '<div class="chips" role="group">' + CATS.map(function (c) { return '<button type="button" class="chip" data-c="' + c + '" aria-pressed="' + (c === category) + '">' + CC.t(c) + "</button>"; }).join("") +
+      '</div></section><p id="empty" role="status" hidden>' + CC.t("noResults") + '</p><div class="grid" id="cards"></div></div>';
+    var input = CC.$("#search");
+    input.value = query;
+    input.oninput = function () { query = input.value; drawCards(); };
+    CC.$$("[data-c]", main).forEach(function (b) {
+      b.onclick = function () {
+        category = b.dataset.c;
+        CC.$$("[data-c]", main).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        drawCards();
+      };
+    });
+    drawProgress();
+    drawCards();
+  });
+
+  document.addEventListener("cc:user", function () {
+    progress = null;
+    drawProgress(); drawCards();
+    if (FB.user) FB.getProgress().then(function (map) { progress = map; drawProgress(); drawCards(); })
+      .catch(function () { CC.$("#progressBox").textContent = CC.t("errGeneric"); });
+  });
+})();

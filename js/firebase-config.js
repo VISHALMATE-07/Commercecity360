@@ -7,10 +7,11 @@
    learning website and account features stay switched off.
    ============================================================ */
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyAykC3eBb8SMMDmCase05xiUc-bib8SRsk",
+    authDomain: "commercecity360-dc661.firebaseapp.com",
+    projectId: "commercecity360-dc661",
+    storageBucket: "commercecity360-dc661.firebasestorage.app",
+    messagingSenderId: "899981121814",
+    appId: "1:899981121814:web:8ffcba4a4d55d6b9655837",
+    measurementId: "G-0G35PCGSPG"
 };
